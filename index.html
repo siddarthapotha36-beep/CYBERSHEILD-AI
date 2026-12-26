@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CYBERSHEILD AI — Network Traffic, Malware, Phishing &amp; Attack Detector</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <div class="ambient-grid" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Top Navigation -->
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a href="#home" class="brand" data-nav="home">
+          <img src="assets/logo.svg" alt="CYBERSHEILD AI logo" />
+          <span>CYBERSHEILD <span class="brand-ai">AI</span></span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <button class="nav-btn active" data-nav="home">Overview</button>
+          <button class="nav-btn" data-nav="analyzer">Traffic Analyzer</button>
+          <button class="nav-btn" data-nav="malware">Malware Lab</button>
+          <button class="nav-btn" data-nav="phishing">Phishing Shield</button>
+          <button class="nav-btn" data-nav="attacks">Attack Alerts</button>
+        </nav>
+
+        <div class="topbar-actions">
+          <span class="status-pill" id="liveStatusPill">
+            <span class="status-dot"></span>
+            <span id="liveStatusText">Live Monitoring</span>
+          </span>
+          <button class="btn btn-primary btn-sm" data-nav="analyzer">Launch Analyzer</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- ==================== VIEW: HOME / OVERVIEW ==================== -->
+      <section class="view-section active" id="view-home">
+        <div class="hero">
+          <div>
+            <span class="eyebrow">All-in-One Local Cybersecurity Suite</span>
+            <h1>
+              Protect Every Packet with
+              <span class="gradient-text">CYBERSHEILD AI</span>
+            </h1>
+            <p class="hero-lead">
+              A beginner-friendly cybersecurity command center running 100% inside your Chrome browser.
+              Inspect live network traffic, scan suspicious files for malware, catch phishing links and emails,
+              and detect cyber attacks with instant AI guidance.
+            </p>
+            <div class="hero-cta">
+              <button class="btn btn-primary btn-lg" data-nav="analyzer">Open Traffic Analyzer</button>
+              <button class="btn btn-lg" data-nav="malware">Scan File for Malware</button>
+              <button class="btn btn-ghost btn-lg" data-nav="phishing">Check Phishing Link</button>
+            </div>
+            <div class="hero-stats">
+              <div class="hero-stat">
+                <strong>4-in-1</strong>
+                <span>Traffic, Malware, Phishing &amp; Attacks</span>
+              </div>
+              <div class="hero-stat">
+                <strong>100%</strong>
+                <span>Private Local Browser Processing</span>
+              </div>
+              <div class="hero-stat">
+                <strong>MITRE</strong>
+                <span>Mapped Attack Signatures &amp; Fixes</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="preview-terminal">
+              <div class="terminal-chrome">
+                <div class="terminal-dots"><span></span><span></span><span></span></div>
+                <span class="terminal-title">cybersheild-engine://live-telemetry</span>
+                <span class="badge badge-low">ONLINE</span>
+              </div>
+              <div class="preview-body">
+                <div class="mini-metrics">
+                  <div class="mini-metric">
+                    <small>Packets</small>
+                    <strong id="heroMetricPackets">0</strong>
+                  </div>
+                  <div class="mini-metric">
+                    <small>Threat Index</small>
+                    <strong id="heroMetricScore">0</strong>
+                  </div>
+                  <div class="mini-metric">
+                    <small>Alerts</small>
+                    <strong id="heroMetricAlerts">0</strong>
+                  </div>
+                </div>
+                <div class="hero-canvas-wrap">
+                  <canvas id="heroWaveCanvas"></canvas>
+                </div>
+                <div class="hero-feed" id="heroLiveFeed"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Core Security Modules -->
+        <div class="section-block">
+          <div class="section-header">
+            <div>
+              <h2>Four Core Protection Engines</h2>
+              <p>Click any module below to open it right away. Everything runs offline inside Chrome with safe demo samples included.</p>
+            </div>
+          </div>
+
+          <div class="features-grid features-grid-4">
+            <article class="feature-card clickable" data-nav="analyzer">
+              <div class="feature-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h4l3-8 4 16 3-8h6"/></svg>
+              </div>
+              <h3>Network Traffic Analyzer</h3>
+              <p>Watch live packets flow through an animated topology map, filter protocols, inspect hex payloads, or upload CSV/JSON logs.</p>
+            </article>
+
+            <article class="feature-card clickable" data-nav="malware">
+              <div class="feature-icon malware">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l7 4v6c0 5-3.5 9-7 10-3.5-1-7-5-7-10V6l7-4z"/><path d="M12 8v4m0 4h.01"/></svg>
+              </div>
+              <h3>Malware Detection Lab</h3>
+              <p>Check any file safely in memory using SHA-256 hashing, Shannon entropy, disguised header checks, and YARA-style signatures.</p>
+            </article>
+
+            <article class="feature-card clickable" data-nav="phishing">
+              <div class="feature-icon phishing">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>
+              </div>
+              <h3>Phishing Shield</h3>
+              <p>Spot lookalike websites (like paypa1), fake bank alerts, urgent scam wording, spoofed senders, and hidden redirect tricks.</p>
+            </article>
+
+            <article class="feature-card clickable" data-nav="attacks">
+              <div class="feature-icon attacks">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              </div>
+              <h3>Cyber Attack Detection</h3>
+              <p>Detect DDoS, SQL Injection, XSS, Port Scans, SSH Brute Force, and C2 beacons with MITRE tags, log scanning, and IP blocking.</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Beginner Quick-Start Guide -->
+        <div class="section-block">
+          <div class="section-header">
+            <div>
+              <h2>Complete Beginner Quick-Start</h2>
+              <p>No setup required — try all four tools in under two minutes.</p>
+            </div>
+          </div>
+          <div class="beginner-guide">
+            <div class="step-card">
+              <div class="step-num">1</div>
+              <h4>Watch Live Traffic</h4>
+              <p>Open <strong>Traffic Analyzer</strong> and switch scenarios like <em>DDoS SYN Flood</em> or <em>DNS Tunneling</em> to see real-time charts react.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-num">2</div>
+              <h4>Test Malware Lab</h4>
+              <p>Click the safe <em>EICAR Test</em> or <em>PowerShell Dropper</em> sample button — or drop any file from your PC safely without running it.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-num">3</div>
+              <h4>Catch Phishing Scams</h4>
+              <p>Open <strong>Phishing Shield</strong>, click <em>Load Fake Bank Scam</em> or paste a suspicious link, and read the plain-English red flags.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-num">4</div>
+              <h4>Block Attacks &amp; Export</h4>
+              <p>Visit <strong>Attack Alerts</strong> to scan raw server logs, ask the AI Copilot questions, quarantine attacker IPs, and download a report.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW: NETWORK TRAFFIC ANALYZER ==================== -->
+      <section class="view-section" id="view-analyzer">
+        <div class="workbench-header">
+          <div class="workbench-title">
+            <h1>Network Traffic Analyzer</h1>
+            <p id="scenarioDesc">Real-time packet inspection, anomaly scoring, and protocol breakdown.</p>
+          </div>
+          <div class="controls-bar">
+            <select id="scenarioSelect" class="select-control" aria-label="Select traffic scenario">
+              <option value="balanced">Enterprise Live Monitor</option>
+              <option value="ddos">DDoS SYN Flood Attack</option>
+              <option value="dns_tunnel">DNS Tunneling Exfiltration</option>
+              <option value="port_scan">Port Scan Reconnaissance</option>
+              <option value="ssh_brute">SSH Brute-Force Campaign</option>
+            </select>
+            <button id="toggleLiveBtn" class="btn btn-primary btn-sm">Pause Capture</button>
+            <button id="stepPacketBtn" class="btn btn-sm">+ Step Burst</button>
+            <button id="clearPacketsBtn" class="btn btn-ghost btn-sm">Reset</button>
+            <button id="exportJsonBtn" class="btn btn-sm">Export JSON</button>
+            <button id="exportCsvBtn" class="btn btn-sm">Export CSV</button>
+          </div>
+        </div>
+
+        <!-- Drag & Drop Capture Import -->
+        <div class="upload-banner" id="captureDropZone">
+          <div class="upload-info">
+            <div class="feature-icon" style="margin:0;width:36px;height:36px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+            <div>
+              <strong>Import Your Own Network Capture</strong>
+              <span>Drag &amp; drop a <code>.csv</code>, <code>.json</code>, <code>.ndjson</code>, or plain <code>.log</code> file — analyzed privately inside Chrome.</span>
+            </div>
+          </div>
+          <div>
+            <input type="file" id="captureFileInput" accept=".csv,.json,.ndjson,.log,.txt" hidden />
+            <button class="btn btn-sm" id="browseCaptureBtn">Choose Log File</button>
+          </div>
+        </div>
+
+        <!-- KPIs -->
+        <div class="kpi-grid">
+          <div class="kpi-card" style="--kpi-accent: var(--cyan)">
+            <div class="kpi-label"><span>Captured Packets</span><span class="mono">PKTS</span></div>
+            <div class="kpi-value" id="kpiPackets">0</div>
+            <div class="kpi-sub"><span id="kpiPps">0.0 pps</span><span id="kpiUniqueIps">0 IPs</span></div>
+          </div>
+          <div class="kpi-card" style="--kpi-accent: var(--emerald)">
+            <div class="kpi-label"><span>Throughput</span><span class="mono">MBPS</span></div>
+            <div class="kpi-value" id="kpiThroughput">0.00</div>
+            <div class="kpi-sub"><span id="kpiBytes">0 KB total</span><span class="text-emerald">Active</span></div>
+          </div>
+          <div class="kpi-card" style="--kpi-accent: var(--crimson)">
+            <div class="kpi-label"><span>AI Threat Index</span><span class="mono">0-100</span></div>
+            <div class="kpi-value" id="kpiThreatScore">0</div>
+            <div class="kpi-sub"><span id="kpiThreatState">Baseline Safe</span><span id="kpiThreatPackets">0 flagged</span></div>
+          </div>
+          <div class="kpi-card" style="--kpi-accent: var(--amber)">
+            <div class="kpi-label"><span>Open Alerts</span><span class="mono">IDS</span></div>
+            <div class="kpi-value" id="kpiAlerts">0</div>
+            <div class="kpi-sub"><span id="kpiCriticalAlerts">0 critical</span><span id="kpiBlockedCount">0 blocked</span></div>
+          </div>
+        </div>
+
+        <!-- Main Charts Row -->
+        <div class="charts-grid-main">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">Live Throughput &amp; Anomaly Timeline</h3>
+                <span class="panel-subtitle">Red dots indicate high/critical threat bursts. Hover to inspect bucket metrics.</span>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="chart-box">
+                <canvas id="throughputCanvas"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">Protocol Distribution</h3>
+                <span class="panel-subtitle">Share of inspected frames by protocol</span>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="donut-layout">
+                <div class="donut-canvas-wrap">
+                  <canvas id="protocolDonutCanvas"></canvas>
+                </div>
+                <div class="donut-legend" id="protocolLegend"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Secondary Charts Row -->
+        <div class="charts-grid-secondary">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">Live Network Topology Flow Map</h3>
+                <span class="panel-subtitle">Animated packet pulses moving between external origins and internal assets</span>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="chart-box chart-box-tall">
+                <canvas id="topologyCanvas"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">Top Ports &amp; Talkers</h3>
+                <span class="panel-subtitle">Most targeted destination ports and heaviest source IPs</span>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="chart-box" style="height:175px;margin-bottom:14px;">
+                <canvas id="portsBarCanvas"></canvas>
+              </div>
+              <div class="talker-list" id="topTalkersList"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Packet Stream Table -->
+        <div class="panel">
+          <div class="panel-header">
+            <div class="filter-bar">
+              <input type="search" id="packetSearch" class="input-control filter-search" placeholder="Search IP, port, domain, payload, or reason..." />
+              <select id="protoFilter" class="select-control" aria-label="Filter by protocol">
+                <option value="ALL">All Protocols</option>
+                <option value="TLS">TLS</option>
+                <option value="HTTPS">HTTPS</option>
+                <option value="TCP">TCP</option>
+                <option value="UDP">UDP</option>
+                <option value="DNS">DNS</option>
+                <option value="SSH">SSH</option>
+                <option value="HTTP">HTTP</option>
+                <option value="ICMP">ICMP</option>
+              </select>
+              <select id="severityFilter" class="select-control" aria-label="Filter by severity">
+                <option value="ALL">All Severities</option>
+                <option value="critical">Critical</option>
+                <option value="high">High</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+              </select>
+              <span class="panel-subtitle mono" id="packetTableCount">0 shown</span>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Proto</th>
+                  <th>Source</th>
+                  <th>Destination</th>
+                  <th>Flags</th>
+                  <th>Bytes</th>
+                  <th>Severity</th>
+                  <th>Score</th>
+                  <th>Summary (Click row to inspect)</th>
+                </tr>
+              </thead>
+              <tbody id="packetTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW: MALWARE DETECTION LAB ==================== -->
+      <section class="view-section" id="view-malware">
+        <div class="workbench-header">
+          <div class="workbench-title">
+            <h1>Malware Detection Lab</h1>
+            <p>Static analysis engine checking SHA-256 hash, entropy, disguised file headers, macros, and YARA-style signatures.</p>
+          </div>
+          <span class="privacy-note">100% Local — Files never leave your computer</span>
+        </div>
+
+        <div class="split-grid">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">Upload File or Paste Suspicious Script</h3>
+                <span class="panel-subtitle">Safe static inspection only — nothing is ever executed</span>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="scanner-dropzone" id="malwareDropZone">
+                <input type="file" id="malwareFileInput" hidden />
+                <strong>Drop ANY file here to scan for malware</strong>
+                <span>Supports .exe, .ps1, .bat, .pdf, .docm, .js, .txt, .zip — or click to browse</span>
+              </div>
+
+              <div class="field-group">
+                <label for="malwareFileName">Or Test Text / Script Content</label>
+                <input type="text" id="malwareFileName" class="input-control mono" value="suspicious_script.ps1" placeholder="Filename (e.g. invoice.pdf.exe)" />
+              </div>
+              <div class="field-group">
+                <textarea id="malwareTextInput" class="textarea-control" placeholder="Paste suspicious code, PowerShell command, email attachment text, or click a safe sample below..."></textarea>
+              </div>
+
+              <div class="sample-row">
+                <span class="sample-label">Safe Samples:</span>
+                <button class="chip" data-malware-sample="eicar">EICAR AV Test</button>
+                <button class="chip" data-malware-sample="powershell">PowerShell Dropper</button>
+                <button class="chip" data-malware-sample="ransom">Ransomware Pattern</button>
+                <button class="chip" data-malware-sample="clean">Clean Notes File</button>
+              </div>
+
+              <div class="controls-bar">
+                <button class="btn btn-primary" id="runMalwareScanBtn">Scan for Malware</button>
+                <button class="btn btn-ghost" id="clearMalwareBtn">Clear</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">Malware Analysis Verdict</h3>
+                <span class="panel-subtitle">Hash, entropy score, header check, and matched threat rules</span>
+              </div>
+            </div>
+            <div class="panel-body" id="malwareResultBody">
+              <div class="empty-state">
+                <strong>Ready to scan</strong>
+                Drop a file on the left or click one of the safe test samples to see CYBERSHEILD AI detect threats instantly.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel mt-16">
+          <div class="panel-header">
+            <h3 class="panel-title">Recent Malware Scans</h3>
+            <span class="panel-subtitle">Session history stored locally in memory</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>File Name</th>
+                  <th>Type</th>
+                  <th>Entropy</th>
+                  <th>Verdict</th>
+                  <th>Score</th>
+                  <th>SHA-256 (Prefix)</th>
+                </tr>
+              </thead>
+              <tbody id="malwareHistoryBody">
+                <tr><td colspan="7" class="text-muted" style="text-align:center;padding:18px;">No scans performed yet in this session.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW: PHISHING DETECTION SHIELD ==================== -->
+      <section class="view-section" id="view-phishing">
+        <div class="workbench-header">
+          <div class="workbench-title">
+            <h1>Phishing Detection Shield</h1>
+            <p>Analyze suspicious links, bank emails, or SMS messages for spoofing, lookalike domains, and social engineering.</p>
+          </div>
+          <span class="privacy-note">No links are ever opened automatically</span>
+        </div>
+
+        <div class="split-grid">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">Inspect URL, Sender &amp; Message</h3>
+                <span class="panel-subtitle">Paste any one or all three fields for deeper scoring</span>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="field-group">
+                <label for="phishUrlInput">Suspicious Website URL</label>
+                <input type="text" id="phishUrlInput" class="input-control mono" placeholder="e.g. http://paypa1-secure.login-verify.xyz/account" />
+              </div>
+              <div class="field-group">
+                <label for="phishSenderInput">Sender Email / Name (Optional)</label>
+                <input type="text" id="phishSenderInput" class="input-control mono" placeholder="e.g. security-alerts@gmail.com" />
+              </div>
+              <div class="field-group">
+                <label for="phishMessageInput">Email / SMS Message Body (Optional)</label>
+                <textarea id="phishMessageInput" class="textarea-control" placeholder="Paste suspicious email or SMS text here..."></textarea>
+              </div>
+
+              <div class="sample-row">
+                <span class="sample-label">Try Safe Demos:</span>
+                <button class="chip" data-phish-sample="fake_bank">Fake Bank Scam</button>
+                <button class="chip" data-phish-sample="fake_prize">Fake Prize SMS</button>
+                <button class="chip" data-phish-sample="safe_site">Legitimate Email</button>
+              </div>
+
+              <div class="controls-bar">
+                <button class="btn btn-primary" id="runPhishScanBtn">Analyze for Phishing</button>
+                <button class="btn btn-ghost" id="clearPhishBtn">Clear</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">Phishing Verdict &amp; Red Flags</h3>
+                <span class="panel-subtitle">Plain-English explanation for every risk signal</span>
+              </div>
+            </div>
+            <div class="panel-body" id="phishingResultBody">
+              <div class="empty-state">
+                <strong>No URL or message scanned yet</strong>
+                Paste a suspicious link/email or try a safe demo button to see lookalike detection in action.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW: CYBER ATTACK ALERTS & COPILOT ==================== -->
+      <section class="view-section" id="view-attacks">
+        <div class="workbench-header">
+          <div class="workbench-title">
+            <h1>Cyber Attack Detection Center</h1>
+            <p>Live intrusion alerts, MITRE ATT&amp;CK raw log scanner, AI Security Copilot, and firewall quarantine rules.</p>
+          </div>
+          <div class="controls-bar">
+            <button class="btn btn-sm" id="simulateAttackJumpBtn">Switch to Attack Scenario</button>
+            <button class="btn btn-danger btn-sm" id="quarantineAllCriticalBtn">Quarantine All Critical IPs</button>
+          </div>
+        </div>
+
+        <div class="split-grid mb-16">
+          <!-- Live Network Alerts -->
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">Live Intrusion Alerts</h3>
+                <span class="panel-subtitle" id="alertsSummarySubtitle">Real-time detections from the Traffic Analyzer</span>
+              </div>
+            </div>
+            <div class="panel-body" style="max-height:540px;overflow-y:auto;">
+              <div class="alerts-list" id="alertsList"></div>
+            </div>
+          </div>
+
+          <!-- AI Security Copilot -->
+          <div class="panel ai-chat-panel">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">CYBERSHEILD AI Copilot</h3>
+                <span class="panel-subtitle">Ask plain-English questions about your live network capture</span>
+              </div>
+            </div>
+            <div class="ai-messages" id="aiMessages"></div>
+            <div class="ai-suggestions">
+              <button class="chip" data-ai-prompt="Summarize threats">Summarize threats</button>
+              <button class="chip" data-ai-prompt="Show critical alerts">Critical alerts</button>
+              <button class="chip" data-ai-prompt="Who are the top talkers?">Top talkers</button>
+              <button class="chip" data-ai-prompt="Check DNS tunneling">DNS tunneling</button>
+              <button class="chip" data-ai-prompt="Show protocol mix">Protocol mix</button>
+            </div>
+            <div class="ai-input-bar">
+              <input type="text" id="aiPromptInput" class="input-control" placeholder="Ask e.g. 'is there a port scan?' or 'status'" />
+              <button class="btn btn-primary btn-sm" id="aiSendBtn">Ask AI</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Custom Raw Log Attack Scanner + Firewall Blocklist -->
+        <div class="split-grid">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">Raw Security Log Attack Scanner</h3>
+                <span class="panel-subtitle">Paste firewall, SSH, Apache, or Nginx logs to match MITRE ATT&amp;CK rules</span>
+              </div>
+              <button class="chip" id="loadSampleLogsBtn">Load Sample Attack Logs</button>
+            </div>
+            <div class="panel-body">
+              <textarea id="attackLogInput" class="textarea-control" placeholder="Paste server or firewall log lines here..."></textarea>
+              <div class="controls-bar mt-16">
+                <button class="btn btn-primary btn-sm" id="scanLogsBtn">Scan Logs for Attacks</button>
+                <button class="btn btn-ghost btn-sm" id="clearLogsBtn">Clear</button>
+              </div>
+              <div id="logScanResult" class="mt-16"></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">Firewall IP Quarantine List</h3>
+                <span class="panel-subtitle">Blocked IPs are flagged across charts, topology, and packet rows</span>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="firewall-add-row">
+                <input type="text" id="manualBlockIpInput" class="input-control mono" placeholder="Enter IP to block (e.g. 194.26.135.72)" />
+                <button class="btn btn-danger btn-sm" id="manualBlockIpBtn">Block IP</button>
+              </div>
+              <div id="firewallRulesList"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="container footer">
+      <div class="footer-inner">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <img src="assets/logo.svg" alt="" width="24" height="24" />
+          <strong>CYBERSHEILD AI</strong> — Local Browser Cybersecurity Suite
+        </div>
+        <span>Educational &amp; diagnostic suite running 100% client-side. No data is transmitted to external servers.</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Packet Inspector Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="inspector-drawer" id="inspectorDrawer" aria-label="Packet Inspector">
+    <div class="drawer-header">
+      <h3 id="drawerTitle">Frame #0</h3>
+      <button class="btn btn-ghost btn-sm" id="closeDrawerBtn">Close</button>
+    </div>
+    <div class="drawer-content" id="drawerContent"></div>
+  </aside>
+
+  <!-- Floating Tooltip & Toast Container -->
+  <div class="chart-tooltip" id="chartTooltip"></div>
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/analyzer.js"></script>
+  <script src="js/scanners.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
